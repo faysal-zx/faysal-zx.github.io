@@ -76,7 +76,7 @@
     ready.forEach(el => arrivals.unobserve(el));
     ready.filter(el => el.hasAttribute('data-up')).forEach(el => { el.classList.add('on'); el.dispatchEvent(new Event('arrive')); });
     carry(ready.filter(el => el.hasAttribute('data-in')));
-  }, { rootMargin: '0px 0px -10% 0px', threshold: .05 });
+  }, { rootMargin: '0px 0px -4% 0px', threshold: .05 });
   $$('[data-in],[data-up]').forEach(el => arrivals.observe(el));
 
   /* ---------- Which discipline the scene shows ---------- */
