@@ -1,326 +1,232 @@
-/* Mohaiminul Islam Faysal, portfolio. No libraries. */
+/* Mohaiminul Islam Faysal, portfolio: page behaviour. No libraries. */
 (() => {
   'use strict';
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  /* ---------- Illustration: who ordered in which week ---------- */
-  {
-    const weeks = [[9,11,12,15],[7,7,0,8],[12,10,13,13],[6,8,9,11],[10,0,0,7]];
-    const rows = weeks.map((r, y) => r.map((v, x) => {
-      const cx = 150 + x * 62, cy = 34 + y * 43;
-      return v ? `<circle cx="${cx}" cy="${cy}" r="${v}" fill="${x === 3 ? 'var(--credit)' : '#5f7d56'}"/>`
-               : `<circle cx="${cx}" cy="${cy}" r="8" stroke="var(--debit)" stroke-width="2" stroke-dasharray="3 5"/>`;
-    }).join('') + `<path class="dim" d="M34 ${34 + y * 43}h${[58, 44, 66, 50, 40][y]}"/>`).join('');
-    $('#weeks').innerHTML = rows;
-  }
+  /* ---------- The swarm: cursors that carry the page into place ---------- */
+  const swarm = $('#swarm'), mice = [], aim = { x: 0, y: 0, at: -1e9 };
+  const CREW = [['ERP', '#d9431f'], ['Database', '#0c7472'], ['Backend', '#5a4fb0'], ['Infrastructure', '#a8620a'], ['', '#d9431f'], ['', '#0c7472'], ['', '#5a4fb0'], ['', '#a8620a'], ['', '#3c4350']];
+  let quietAt = 0, looping = false;
 
-  /* ---------- Building the page, one section at a time ---------- */
-  const swarm = $('#swarm'), pick = $('#pick'), txn = $('#txn');
-  const word = $('#txnWord'), text = $('#txnText'), fill = $('#txnFill');
-  const sections = $$('[data-section]');
-  const ARROW = '<svg viewBox="0 0 24 28"><path d="M2 2v19l5-4 4 8 4-2-4-8h8z" fill="currentColor" stroke="#10151b" stroke-width="1.5"/></svg>';
-  const crew = [['app', '--app'], ['query', '--db'], ['api', '--api'], ['cache', '--bg']];
-  const jobs = new Map();
-  const onBuilt = new Map();
-  let cursors = [], queue = [], running = null, timer = 0, jitter = 0, hideTimer = 0, spot = null;
-
-  $$('[data-b=words]').forEach(el => {
-    const wrap = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 1) return wrap(n);
-        if (n.nodeType !== 3) return;
-        const f = document.createDocumentFragment();
-        n.nodeValue.split(/(\s+)/).forEach(p => {
-          if (!p.trim()) { if (p) f.append(p); return; }
-          const s = document.createElement('span');
-          s.className = 'w'; s.textContent = p; f.append(s);
-        });
-        n.replaceWith(f);
-      });
-    };
-    wrap(el);
-  });
-
-  const steps = sec => $$('[data-b]', sec).flatMap(el => el.dataset.b === 'words' ? $$('.w', el) : [el]);
-  const total = sections.reduce((n, s) => n + steps(s).length, 0);
-  let written = 0;
-
-  function makeCursors() {
-    const count = innerWidth < 700 ? 7 : 15;
+  if (!calm) {
+    const count = innerWidth < 700 ? 8 : 16;
     for (let i = 0; i < count; i++) {
-      const c = document.createElement('div'), [name, colour] = crew[i % crew.length];
-      c.className = 'cur' + (i < 4 ? ' big' : '');
-      c.style.setProperty('--c', `var(${colour})`);
-      c.style.setProperty('--t', (.45 + (i % 5) * .12) + 's');
-      c.innerHTML = ARROW + (i < 4 ? `<b>${name}</b>` : '');
-      c.style.transform = `translate(${innerWidth * Math.random()}px,${innerHeight * Math.random()}px)`;
-      swarm.append(c); cursors.push(c);
+      const [name, colour] = CREW[i < 4 ? i : 4 + i % 5], el = document.createElement('div');
+      el.className = 'mouse' + (name ? ' lead-m' : ''); el.style.setProperty('--c', colour);
+      el.innerHTML = '<svg viewBox="0 0 24 28"><path d="M3 2v20l5.4-4.6L12.6 26l4-1.9-4.1-8.3H20z" fill="currentColor" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/></svg>' + (name ? `<b>${name}</b>` : '');
+      swarm.append(el);
+      mice.push({ el, x: innerWidth * Math.random(), y: innerHeight * (Math.random() < .5 ? -.1 : 1.1), vx: 0, vy: 0, load: null, until: 0, seed: Math.random() * 99, stiff: 34 + Math.random() * 34, shown: false });
     }
   }
 
-  function gather() {
-    if (!spot) return;
-    const r = spot.getBoundingClientRect();
-    const x = r.left + Math.min(r.width, 260) * .7, y = r.top + Math.min(r.height, 90) * .7;
-    cursors.forEach((c, i) => {
-      const near = i < 5 || i % 3, reach = i === 1 ? 6 : near ? 130 : innerWidth * .9;
-      const px = Math.max(4, Math.min(innerWidth - 74, x + (Math.random() - .5) * reach));
-      const py = Math.max(4, Math.min(innerHeight - 40, y + (Math.random() - .5) * (i === 1 ? 6 : near ? 110 : innerHeight * .9)));
-      c.style.opacity = 1;
-      c.style.transform = `translate(${px}px,${py}px)`;
+  function fly(now) {
+    const t = now / 1000, c = window.Scene ? Scene.centre() : { on: false }, busy = now < quietAt;
+    let alive = false;
+    mice.forEach((m, i) => {
+      let x, y, k = m.stiff;
+      if (m.load && now < m.until) {                        /* holding the corner of something */
+        const r = m.load.getBoundingClientRect();
+        x = r.left + Math.min(r.width, 520) - 6; y = r.bottom - 10; k = 260;
+      } else if (busy && m.spot) {                          /* helping out nearby */
+        const r = m.spot.getBoundingClientRect();
+        x = r.left + r.width * (.5 + Math.sin(t * 1.3 + m.seed) * .5); y = r.top + r.height * (.5 + Math.cos(t * 1.7 + m.seed * 2) * .6);
+      } else if (c.on) {                                    /* working around the scene, drawn to the visitor */
+        const pull = i > 3 && now - aim.at < 2500 ? .6 : 0, a = t * (.22 + (i % 5) * .05) * (i % 2 ? 1 : -1) + m.seed;
+        x = c.x + Math.cos(a) * c.r * (1.05 + (i % 3) * .22); y = c.y + Math.sin(a * 1.3) * c.r * (.75 + (i % 4) * .12);
+        if (innerWidth > 900) x = Math.max(x, innerWidth * .46); else y = Math.min(y, c.low - 46);   /* keep the text clear */
+        x += (aim.x - x) * pull; y += (aim.y - y) * pull; k = 9;
+      }
+      const show = x !== undefined && (busy || (c.on && i < 9));
+      if (show !== m.shown) { m.shown = show; m.el.style.opacity = show ? 1 : 0; }
+      if (x === undefined) return;
+      alive = true;
+      const dt = 1 / 60, damp = 2 * Math.sqrt(k) * .82;
+      m.vx += ((x - m.x) * k - m.vx * damp) * dt; m.vy += ((y - m.y) * k - m.vy * damp) * dt;
+      m.x = clamp(m.x + m.vx * dt, -40, innerWidth - (i < 4 ? 120 : 18)); m.y += m.vy * dt;
+      m.el.style.transform = `translate3d(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px,0)`;
     });
+    looping = alive && !document.hidden;
+    if (looping) requestAnimationFrame(fly);
   }
+  const wake = () => { if (!looping && mice.length) { looping = true; requestAnimationFrame(fly); } };
+  addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { aim.x = e.clientX; aim.y = e.clientY; aim.at = performance.now(); } }, { passive: true });
+  document.addEventListener('visibilitychange', wake);
 
-  function select(el) {
-    const r = el.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight) return pick.classList.remove('on');
-    pick.style.transform = `translate(${r.left - 4}px,${r.top - 3}px)`;
-    pick.style.width = r.width + 8 + 'px';
-    pick.style.height = r.height + 6 + 'px';
-    pick.classList.add('on');
-  }
-
-  function report(state, msg) {
-    word.textContent = state; text.textContent = msg;
-    fill.style.transform = `scaleX(${written / total})`;
-  }
-
-  function show(sec) {
-    const list = steps(sec).filter(e => !e.classList.contains('in'));
-    $$('[data-b],.w', sec).forEach(e => e.classList.add('in'));
-    written += list.length;
-    (onBuilt.get(sec.id) || (() => {}))();
-  }
-  function rest() { cursors.forEach(c => c.style.opacity = 0); txn.classList.add('away'); }
-
-  function next() {
-    clearInterval(timer); clearInterval(jitter);
-    /* Jumped past something? Show it at once and build only what is on screen. */
-    const seen = queue.filter(s => { const r = s.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
-    queue.filter(s => !seen.includes(s)).forEach(show);
-    running = seen.shift(); queue = seen;
-    if (!running) { hideTimer = setTimeout(rest, 900); return; }
-    clearTimeout(hideTimer);
-    const sec = running, list = steps(sec).filter(e => !e.classList.contains('in')), began = performance.now();
-    const pace = Math.max(38, Math.min(95, 1500 / list.length));
-    let i = 0;
-    txn.hidden = false; txn.classList.remove('ok', 'away');
-    const tick = () => {
-      if (i >= list.length) return done(sec, list.length, performance.now() - began);
-      spot = list[i++];
-      spot.classList.add('in'); written++;
-      select(spot);
-      report('INSERT', `${sec.dataset.section} ${i}/${list.length}`);
-      if (i === 1) gather();
-    };
-    report('BEGIN', sec.dataset.section);
-    timer = setInterval(tick, pace);
-    jitter = setInterval(gather, 420);
-  }
-
-  function done(sec, rows, ms) {
-    clearInterval(timer); clearInterval(jitter);
-    $$('[data-b]', sec).forEach(e => e.classList.add('in'));
-    pick.classList.remove('on');
-    txn.classList.add('ok');
-    report('COMMIT', `${rows} rows in ${(ms / 1000).toFixed(1)} s`);
-    (onBuilt.get(sec.id) || (() => {}))();
-    running = null;
-    if (queue.length) return next();
-    hideTimer = setTimeout(rest, 1900);
-  }
-
-  function finishAll() {
-    clearInterval(timer); clearInterval(jitter); clearTimeout(hideTimer);
-    queue = []; running = null; watcher.disconnect();
-    $$('[data-b],.w').forEach(e => e.classList.add('in'));
-    written = total; pick.classList.remove('on'); txn.classList.add('ok');
-    report('COMMIT', `${total} rows, page complete`);
-    cursors.forEach(c => c.style.opacity = 0);
-    onBuilt.forEach(f => f());
-    hideTimer = setTimeout(() => txn.classList.add('away'), 1500);
-  }
-
-  const watcher = new IntersectionObserver(list => {
-    list.forEach(e => {
-      if (!e.isIntersecting) return;
-      watcher.unobserve(e.target);
-      queue.push(e.target);
+  let hand = 0;
+  function carry(items) {
+    items = items.filter(el => !el.classList.contains('on'));
+    if (!items.length) return;
+    if (calm) { items.forEach(el => el.classList.add('on')); return; }
+    const now = performance.now();
+    items.forEach((el, n) => {
+      const wait = n * 130, m = mice[hand++ % 4], dx = (n % 2 ? -1 : 1) * (50 + Math.random() * 90), dy = 40 + Math.random() * 70;
+      el.classList.add('on');
+      el.animate([{ transform: `translate(${dx}px,${dy}px)`, opacity: 0 }, { opacity: 1, offset: .4 }, { transform: 'none', opacity: 1 }], { duration: 900, delay: wait, easing: 'cubic-bezier(.3,.7,.15,1)', fill: 'backwards' });
+      setTimeout(() => { m.load = el; m.until = performance.now() + 980; }, wait);
     });
-    if (!running) next();
-  }, { rootMargin: '0px 0px -18% 0px' });
-
-  function build() {
-    clearInterval(timer); clearInterval(jitter); clearTimeout(hideTimer);
-    queue = []; running = null; written = 0; watcher.disconnect();
-    $$('[data-b],.w').forEach(e => e.classList.remove('in'));
-    sections.forEach(s => watcher.observe(s));
+    mice.slice(4).forEach((m, n) => { m.spot = items[n % items.length]; });
+    quietAt = now + items.length * 130 + 1500;
+    wake();
   }
 
-  /* ---------- One order, step by step ---------- */
-  const LANES = { app: ['Phone', '--app'], api: ['API', '--api'], db: ['Database', '--db'], bg: ['Later', '--bg'] };
-  const START = { lines: '0', stock: '240', owes: '1,150.00' };
+  const arrivals = new IntersectionObserver(list => {
+    const ready = list.filter(e => e.isIntersecting).map(e => e.target);
+    ready.forEach(el => arrivals.unobserve(el));
+    ready.filter(el => el.hasAttribute('data-up')).forEach(el => { el.classList.add('on'); el.dispatchEvent(new Event('arrive')); });
+    carry(ready.filter(el => el.hasAttribute('data-in')));
+  }, { rootMargin: '0px 0px -10% 0px', threshold: .05 });
+  $$('[data-in],[data-up]').forEach(el => arrivals.observe(el));
+
+  /* ---------- Which discipline the scene shows ---------- */
+  const chapters = $$('[data-form]');
+  const links = $$('nav a'), marks = links.map(a => $(a.getAttribute('href')));
+  let ticking = false;
+  function where() {
+    ticking = false;
+    const line = innerHeight * (innerWidth > 900 ? .55 : .72);
+    let now = 0;
+    chapters.forEach((c, i) => { if (c.getBoundingClientRect().top < line) now = i; });
+    if (window.Scene) Scene.go(now);
+    let here = -1;
+    marks.forEach((m, i) => { if (m.getBoundingClientRect().top < innerHeight * .4) here = i; });
+    links.forEach((a, i) => a.classList.toggle('here', i === here));
+    $('.top').classList.toggle('solid', scrollY > 24);
+    wake();
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(where); } }, { passive: true });
+  addEventListener('resize', where);
+
+  /* ---------- Transaction ---------- */
+  const IDLE = { lines: '0', stock: '240', owes: '1,150.00' };
   const OK = [
-    ['app', 0, 16, 'Save is tapped', 'The order leaves the phone with its own id, so a retry on a weak signal can’t create it twice.'],
-    ['api', 16, 24, 'Check who is asking', 'Login, role and route are checked on the server. What the phone says about itself is never enough.'],
-    ['api', 24, 34, 'Check prices and units', 'Each line is compared with the item master, so an old price on the phone can’t end up on an invoice.'],
-    ['db', 34, 42, 'Lock the stock rows', 'Only the items in this order are locked, always in the same sequence, so two orders don’t end up waiting for each other.'],
-    ['db', 42, 56, 'Write the order lines', 'Three lines are written, but nobody else can see them yet.', { lines: '3' }],
-    ['db', 56, 70, 'Move stock, post the ledger', 'Stock goes down by 12 cartons and the customer’s balance goes up by 720.00. Both sides must match.', { stock: '228', owes: '1,870.00' }],
-    ['db', 70, 78, 'Commit', 'Everything becomes true at the same moment, and the locks are released.', null, 'commit'],
-    ['app', 78, 92, 'Green tick on the phone', 'The person gets an answer now. Anything slow waits until after this point.'],
-    ['bg', 92, 124, 'Refresh today’s totals', 'Only today is added up again. Finished days are already stored.'],
-    ['bg', 124, 150, 'Update dashboards', 'Managers see the new figures, each for their own team.']
+    ['Client', 0, 14, 'Submit order', 'The order is sent with a unique key, so a retry over an unstable connection cannot create a duplicate.', 'POST /api/v1/orders\nIdempotency-Key: 7f3c-91ab\n\n{ "customer": 1042, "lines": [ … ] }'],
+    ['API', 14, 24, 'Authenticate and authorize', 'Identity, role and customer scope are verified on the server for every request.', 'user = current_user(request)\nrequire(user, "orders:create")\nrequire_scope(user, order.customer)'],
+    ['API', 24, 36, 'Validate against master data', 'Prices, units and discounts are checked against the item master. Values from the device are not trusted.', 'for line in order.lines:\n    item = items[line.item_id]\n    check(line.price == item.price)'],
+    ['Database', 36, 46, 'Acquire row locks', 'Only the affected stock rows are locked, in a fixed order, which prevents deadlocks between concurrent orders.', 'START TRANSACTION;\nSELECT item_id, qty FROM stock\n WHERE item_id IN (…)\n ORDER BY item_id\n   FOR UPDATE;'],
+    ['Database', 46, 60, 'Insert order lines', 'The order is written inside the transaction and is not yet visible to any other session.', 'INSERT INTO order_line\n  (order_id, item_id, qty, price)\nVALUES (…), (…), (…);', { lines: '3' }],
+    ['Database', 60, 76, 'Post stock and ledger', 'Stock is reduced and the receivable is raised by the same amount. Debit and credit must agree.', 'UPDATE stock SET qty = qty - 12\n WHERE item_id = 88;\nINSERT INTO ledger (account, debit, credit)\nVALUES (\'receivable\', 720, 0),\n       (\'sales\', 0, 720);', { stock: '228', owes: '1,870.00' }],
+    ['Database', 76, 84, 'Commit', 'All changes become visible together and the locks are released.', 'COMMIT;', null, 'commit'],
+    ['API', 84, 94, 'Respond', 'The user receives confirmation. Slower work is deferred until after this point.', 'HTTP/1.1 201 Created\nLocation: /api/v1/orders/58213'],
+    ['Worker', 94, 122, 'Refresh aggregates', 'Only the current day is recalculated. Completed days are served from stored totals.', 'REPLACE INTO daily_sales\nSELECT … WHERE order_date = CURRENT_DATE;'],
+    ['Worker', 122, 150, 'Update dashboards', 'Managers receive current figures, limited to their own teams.', 'cache.invalidate("dashboard", today)']
   ];
   const FAIL = OK.slice(0, 5).concat([
-    ['db', 56, 64, 'Stock would go below zero', 'Another order took the last cartons a moment earlier. The database itself refuses, whatever the code intended.', null, 'bad'],
-    ['db', 64, 72, 'Roll back', 'The three lines written a moment ago disappear. Stock and balance are exactly as they were.', null, 'undo'],
-    ['app', 72, 86, 'The phone is told why', 'The person sees which item ran short and what is left, and can change the order.'],
-    ['bg', 92, 124, 'Refresh today’s totals', 'Not needed. Nothing was saved, so there is nothing to add up.', null, 'skip'],
-    ['bg', 124, 150, 'Update dashboards', 'Not needed either. Nobody ever saw a wrong number.', null, 'skip']
+    ['Database', 60, 70, 'Constraint violation', 'A concurrent order has taken the remaining stock. The database refuses a negative quantity, regardless of application logic.', 'UPDATE stock SET qty = qty - 12\n WHERE item_id = 88;\n\nERROR 3819: Check constraint\n\'stock_not_negative\' is violated.', null, 'bad'],
+    ['Database', 70, 80, 'Roll back', 'Every change in the transaction is discarded. Stock and receivable are exactly as they were.', 'ROLLBACK;', null, 'undo'],
+    ['API', 80, 92, 'Respond with conflict', 'The response identifies the item and the available quantity, so the order can be corrected.', 'HTTP/1.1 409 Conflict\n\n{ "item": 88, "available": 8 }'],
+    ['Worker', 94, 122, 'Refresh aggregates', 'Not required, because no data changed.', '-- skipped', null, 'skip'],
+    ['Worker', 122, 150, 'Update dashboards', 'Not required. No incorrect figure was ever published.', '-- skipped', null, 'skip']
   ]);
-  const spansEl = $('#spans'), clock = $('#clock');
-  const cells = { lines: $('#bLines'), stock: $('#bStock'), owes: $('#bOwes') };
-  const state = $('#bState');
-  let plan = OK, rows = [], frame = 0, follow = true;
+  const cells = { lines: $('#bLines'), stock: $('#bStock'), owes: $('#bOwes') }, state = $('#bState'), stepsEl = $('#steps');
+  let plan = OK, rows = [], raf = 0, follow = true;
 
-  function draw(list, kind) {
-    plan = list;
-    spansEl.innerHTML = list.map(([lane, a, b, name, , , flag], i) =>
-      `<li><button type="button" class="span${flag === 'bad' || flag === 'undo' ? ' bad' : flag === 'skip' ? ' off' : ''}" data-i="${i}" style="--c:var(${LANES[lane][1]});--l:${a / 1.5}%;--w:${(b - a) / 1.5}%">` +
-      `<span class="lane">${LANES[lane][0]}</span><span class="name">${name}</span><span class="track"><i></i></span><span class="ms">${flag === 'skip' ? 'skip' : b - a + ' ms'}</span></button></li>`).join('');
-    rows = $$('.span', spansEl);
-    const start = kind === 'fail' ? { ...START, stock: '8' } : START;
-    for (const k in cells) { cells[k].textContent = start[k]; cells[k].className = ''; }
-    setState('', 'Nothing sent yet');
-  }
-  function setState(cls, msg) { state.className = 'state ' + cls; state.textContent = msg; }
+  const status = (cls, text) => { state.className = cls; state.textContent = text; };
   function explain(i) {
     rows.forEach((r, n) => r.classList.toggle('sel', n === i));
-    $('#exTitle').textContent = plan[i][3]; $('#exText').textContent = plan[i][4];
+    $('#exTitle').textContent = plan[i][3]; $('#exText').textContent = plan[i][4]; $('#exCode').textContent = plan[i][5];
   }
-  function land(i, kind) {
-    const [, , , , , change, flag] = plan[i];
-    if (change) for (const k in change) { cells[k].textContent = change[k]; cells[k].className = 'draft'; setState('draft', 'Written, not committed yet'); }
-    if (flag === 'commit') { for (const k in cells) if (cells[k].className) cells[k].className = 'done'; setState('ok', 'Committed, all of it'); }
-    if (flag === 'undo') { cells.lines.textContent = '0'; cells.lines.className = ''; setState('bad', 'Rolled back, nothing changed'); }
+  function lay(kind) {
+    plan = kind === 'fail' ? FAIL : OK;
+    stepsEl.innerHTML = plan.map(([lane, a, b, name, , , , flag], i) =>
+      `<li><button type="button" class="step${flag === 'bad' || flag === 'undo' ? ' bad' : flag === 'skip' ? ' off' : ''}" data-i="${i}" style="--l:${a / 1.5}%;--w:${(b - a) / 1.5}%"><span class="lane">${lane}</span><span class="name">${name}</span><span class="track"><i></i></span></button></li>`).join('');
+    rows = $$('.step', stepsEl);
+    const start = kind === 'fail' ? { ...IDLE, stock: '8' } : IDLE;
+    for (const k in cells) { cells[k].textContent = start[k]; cells[k].className = ''; }
+    status('draft', 'Idle');
+    $$('[data-run]').forEach(b => b.setAttribute('aria-pressed', b.dataset.run === kind));
   }
-  function send(kind) {
-    cancelAnimationFrame(frame);
-    draw(kind === 'fail' ? FAIL : OK, kind);
-    follow = true;
-    const end = kind === 'fail' ? 86 : 150, landed = new Set(), began = performance.now(), slow = 62;
+  function land(i) {
+    const change = plan[i][6], flag = plan[i][7];
+    if (change) { for (const k in change) { cells[k].textContent = change[k]; cells[k].className = 'draft'; } status('draft', 'Uncommitted'); }
+    if (flag === 'commit') { for (const k in cells) cells[k].className = 'ok'; status('ok', 'Committed'); }
+    if (flag === 'undo') { cells.lines.textContent = '0'; cells.lines.className = ''; status('bad', 'Rolled back'); }
+  }
+  function run(kind) {
+    cancelAnimationFrame(raf); lay(kind); follow = true;
+    const end = kind === 'fail' ? 92 : 150, done = new Set(), began = performance.now();
     let shown = -1;
-    const at = t => {
-      clock.textContent = Math.round(t);
-      plan.forEach(([, a, b, , , , flag], i) => {
-        if (flag === 'skip') return;
-        rows[i].style.setProperty('--p', Math.max(0, Math.min(1, (t - a) / (b - a))));
-        if (t >= a && t <= b && i > shown) { shown = i; if (follow) explain(i); }
-        if (t >= b && !landed.has(i)) { landed.add(i); land(i, kind); }
-      });
-    };
-    if (calm) { at(end); explain(kind === 'fail' ? 6 : 6); return; }
-    const loop = now => {
-      const t = Math.min(end, (now - began) / slow);
-      at(t);
-      if (t < end) frame = requestAnimationFrame(loop);
-    };
-    frame = requestAnimationFrame(loop);
+    const at = t => plan.forEach(([, a, b, , , , , flag], i) => {
+      if (flag === 'skip') return;
+      rows[i].style.setProperty('--p', clamp((t - a) / (b - a), 0, 1));
+      if (t >= a && i > shown) { shown = i; if (follow) explain(i); }
+      if (t >= b && !done.has(i)) { done.add(i); land(i); }
+    });
+    if (calm) { at(end); explain(6); return; }
+    const loop = now => { const t = Math.min(end, (now - began) / 72); at(t); if (t < end) raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
   }
-  spansEl.addEventListener('click', e => { const b = e.target.closest('.span'); if (b) { follow = false; explain(+b.dataset.i); } });
-  $$('[data-run]').forEach(b => b.addEventListener('click', () => send(b.dataset.run)));
-  draw(OK); explain(0);
-  onBuilt.set('order', () => send('ok'));
+  stepsEl.addEventListener('click', e => { const b = e.target.closest('.step'); if (b) { follow = false; explain(+b.dataset.i); } });
+  $$('[data-run]').forEach(b => b.addEventListener('click', () => run(b.dataset.run)));
+  lay('ok'); explain(0);
 
-  /* ---------- ERP module map ---------- */
-  const NOTES = {
-    orders: 'Sales orders. Each one starts a chain: price, stock, delivery, invoice and target.',
-    customers: 'Customers. Records, routes and buying history, shared by the order screen and the reports.',
-    visits: 'Field visits. Check-ins, routes and breaks from the sales app, matched with the orders they led to.',
-    targets: 'Targets. Set per salesman and item group, with working days and holidays counted.',
-    inventory: 'Inventory. Stock by warehouse, movement history and a product catalog that rebuilds itself every night.',
-    payments: 'Payments. Batch payments and customer balances that have to agree with the invoices.',
-    reports: 'Reports. Sales, stock and field reports built on the same rules, so totals match from page to page.'
-  };
-  const mods = $$('.mods [data-m]'), edges = $$('.edges [data-e]');
-  function module(name) {
-    mods.forEach(m => m.classList.toggle('on', m.dataset.m === name));
-    edges.forEach(e => e.classList.toggle('on', e.dataset.e.split(' ').includes(name)));
-    $('#mapNote').textContent = NOTES[name];
+  /* ---------- Capacity: M/M/c queue ---------- */
+  const knobs = $('#knobs'), curve = $('#curve'), pen = curve.getContext('2d'), CACHED = 2;
+  const units = { rate: v => v + ' req/s', workers: v => v, query: v => v + ' ms', cache: v => v + '%' };
+  function response(rate, workers, service) {            /* mean response in ms, Infinity when saturated */
+    const a = rate * service / 1000, p = a / workers;
+    if (p >= 1) return Infinity;
+    let term = 1, sum = 1;
+    for (let n = 1; n < workers; n++) { term *= a / n; sum += term; }
+    const last = term * a / workers / (1 - p), queue = last / (sum + last);
+    return service + queue * service / (workers - a);
   }
-  mods.forEach(m => {
-    /* One solid target, so the gap between dot and label counts too */
-    const box = m.getBBox(), hit = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    Object.entries({ x: box.x - 14, y: box.y - 8, width: box.width + 28, height: box.height + 16, fill: 'transparent' }).forEach(([k, v]) => hit.setAttribute(k, v));
-    m.prepend(hit);
-    ['pointerenter', 'focus', 'click'].forEach(ev => m.addEventListener(ev, () => module(m.dataset.m)));
-    m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); module(m.dataset.m); } });
-  });
+  function capacity() {
+    const v = Object.fromEntries([...new FormData(knobs)].map(([k, x]) => [k, +x]));
+    $$('input', knobs).forEach(i => { i.style.setProperty('--v', (i.value - i.min) / (i.max - i.min) * 100 + '%'); $(`[data-for=${i.name}]`).textContent = units[i.name](v[i.name]); });
+    const service = v.cache / 100 * CACHED + (1 - v.cache / 100) * v.query, max = v.workers * 1000 / service, load = v.rate / max, mean = response(v.rate, v.workers, service);
+    const over = !isFinite(mean);
+    $('#capMean').textContent = over ? 'Saturated' : mean < 10 ? mean.toFixed(1) + ' ms' : mean < 1000 ? Math.round(mean) + ' ms' : (mean / 1000).toFixed(1) + ' s';
+    $('#capLoad').textContent = Math.round(load * 100) + '%'; $('#capMax').textContent = Math.round(max) + ' req/s';
+    $('#capMean').className = over ? 'over' : ''; $('#capLoad').className = load > .85 ? 'over' : '';
 
-  module('orders');
-
-  /* ---------- Rows read ---------- */
-  const DAYS = 960, PER_DAY = 1250, canvas = $('#grid'), ctx = canvas.getContext('2d');
-  const MODES = {
-    full: { from: 0, kept: 0, time: 1500, note: 'Goes through 960 days to answer a question about 30 of them.' },
-    range: { from: DAYS - 30, kept: 0, time: 650, note: 'An index on the date goes straight to this month and skips the rest.' },
-    cache: { from: DAYS - 1, kept: 29, time: 450, note: 'The 29 finished days are already added up. Only today is read again.' }
-  };
-  let mode = 'full', progress = 1, scan = 0;
-  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const ink = { idle: '#1c2921', waste: '#8a4f3f', hit: css('--credit'), kept: css('--bg') };
-  function paint() {
-    const w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(2, devicePixelRatio || 1);
+    const s = getComputedStyle(root), col = n => s.getPropertyValue(n).trim(), d = Math.min(2, devicePixelRatio || 1), w = curve.clientWidth, h = curve.clientHeight;
     if (!w) return;
-    if (canvas.width !== Math.round(w * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
-    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h);
-    const cols = w / h > 1.2 ? 40 : 30, size = w / cols, gap = Math.max(1.5, size * .18), m = MODES[mode];
-    const head = m.from + (DAYS - m.from) * progress;
-    for (let i = 0; i < DAYS; i++) {
-      const month = i >= DAYS - 30;
-      ctx.fillStyle = i >= m.from && i < head ? (month ? ink.hit : ink.waste) : m.kept && month && i < m.from ? ink.kept : ink.idle;
-      ctx.fillRect((i % cols) * size, Math.floor(i / cols) * size, size - gap, size - gap);
-    }
-    $('#rows').textContent = fmt((DAYS - m.from) * PER_DAY * progress);
+    curve.width = w * d; curve.height = h * d; pen.setTransform(d, 0, 0, d, 0, 0);
+    const L = 58, B = 30, T = 12, span = Math.max(max * 1.12, v.rate * 1.06), top = Math.max(service * 6, 40);
+    const X = r => L + r / span * (w - L - 8), Y = m => h - B - Math.min(1, m / top) * (h - B - T);
+    pen.font = '14px "Mona Sans",sans-serif'; pen.lineWidth = 1; pen.textBaseline = 'middle';
+    const nice = x => { const p = 10 ** Math.floor(Math.log10(x)), q = x / p; return (q > 5 ? 10 : q > 2 ? 5 : q > 1 ? 2 : 1) * p; };
+    const gy = nice(top / 5), gx = nice(span / (w < 480 ? 4 : 7));
+    pen.textAlign = 'right';
+    for (let m = 0; m <= top; m += gy) { pen.strokeStyle = col('--line'); pen.beginPath(); pen.moveTo(L, Y(m)); pen.lineTo(w, Y(m)); pen.stroke(); pen.fillStyle = col('--soft'); pen.fillText(m + ' ms', L - 10, Y(m)); }
+    pen.textAlign = 'center';
+    for (let r = gx; r < span * .97; r += gx) { pen.fillStyle = col('--soft'); pen.fillText(Math.round(r), X(r), h - 11); }
+    pen.fillStyle = col('--tint'); pen.fillRect(X(max), T, w - X(max), h - B - T);
+    pen.strokeStyle = col('--ink'); pen.lineWidth = 3; pen.lineJoin = 'round'; pen.beginPath();
+    for (let i = 0; i <= 300; i++) { const r = max * .9995 * i / 300, m = response(Math.max(r, .01), v.workers, service); i ? pen.lineTo(X(r), Y(m)) : pen.moveTo(X(r), Y(m)); if (m > top) break; }
+    pen.stroke();
+    const px = X(v.rate), py = over ? T + 6 : Y(mean);
+    pen.strokeStyle = col('--accent'); pen.lineWidth = 1.5; pen.setLineDash([4, 5]); pen.beginPath(); pen.moveTo(px, h - B); pen.lineTo(px, py); pen.stroke(); pen.setLineDash([]);
+    pen.fillStyle = col('--accent-fill'); pen.fillRect(px - 8, py - 8, 16, 16);
   }
-  function ask(name) {
-    cancelAnimationFrame(scan); mode = name;
-    $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === name));
-    $('#rowsNote').textContent = MODES[name].note;
-    if (calm) { progress = 1; return paint(); }
-    const began = performance.now();
-    const loop = now => { progress = Math.min(1, (now - began) / MODES[name].time); paint(); if (progress < 1) scan = requestAnimationFrame(loop); };
-    scan = requestAnimationFrame(loop);
-  }
-  $$('[data-mode]').forEach(b => b.addEventListener('click', () => ask(b.dataset.mode)));
-  new ResizeObserver(paint).observe(canvas);
-  onBuilt.set('load', () => ask('full'));
+  knobs.addEventListener('input', capacity);
+  new ResizeObserver(capacity).observe(curve);
+  document.fonts && document.fonts.ready.then(capacity);
 
-  /* ---------- Small things ---------- */
+  /* ---------- Controls ---------- */
   const menu = $('.menu-btn'), nav = $('#nav');
   const toggle = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.textContent = open ? 'Close' : 'Menu'; };
   menu.addEventListener('click', () => toggle(!nav.classList.contains('open')));
   nav.addEventListener('click', e => { if (e.target.closest('a')) toggle(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); } });
 
-  $('#copy').addEventListener('click', async e => {
-    const b = e.currentTarget;
-    try { await navigator.clipboard.writeText(b.dataset.mail); b.textContent = 'Email copied'; }
-    catch { location.href = 'mailto:' + b.dataset.mail; return; }
-    setTimeout(() => b.textContent = 'Copy email', 2200);
+  const paint = () => { $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--ground').trim(); if (window.Scene) Scene.theme(); capacity(); };
+  $('.theme').addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch { /* private mode */ }
+    paint();
   });
 
-  $$('[data-replay]').forEach(b => b.addEventListener('click', () => {
-    if (calm) return scrollTo(0, 0);
-    scrollTo({ top: 0, behavior: 'instant' }); build();
-  }));
-  $('#skipBuild').addEventListener('click', finishAll);
+  $('#copy').addEventListener('click', async e => {
+    const b = e.currentTarget, text = b.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.mail); } catch { location.href = 'mailto:' + b.dataset.mail; return; }
+    b.textContent = 'Address copied'; setTimeout(() => { b.textContent = text; }, 2200);
+  });
 
+  $('#steps').closest('[data-up]').addEventListener('arrive', () => run('ok'));
   window.siteReady = true;
-  if (calm) { $$('[data-b],.w').forEach(e => e.classList.add('in')); send('ok'); paint(); }
-  else { makeCursors(); build(); }
+  paint(); where();
+  if (calm) { $$('[data-in],[data-up]').forEach(el => el.classList.add('on')); run('ok'); }
 })();
