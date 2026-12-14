@@ -1,30 +1,26 @@
 # faysal-zx.github.io
 
-The portfolio of **Mohaiminul Islam Faysal**, Lead Software Developer & IT Executive at MISB. ERP systems, and everything under them: databases, APIs, servers and the path every number takes.
+Portfolio of **Mohaiminul Islam Faysal**, Lead Software Developer & IT Executive at MISB.
 
 **Live:** https://faysal-zx.github.io/
 
-## What is on the page
+## How it is built
 
-- A stack of four layers (screens, APIs, database, servers) with one order travelling through it.
-- *What happens after someone taps Save*: an order followed step by step, including one that fails and is rolled back.
-- *Same answer, fewer rows read*: the same question answered by a full read, an index and stored totals.
-- Work, the rules I follow on live systems, and experience.
+Plain HTML, CSS and JavaScript. No frameworks, no build step, no third-party requests.
 
-The page is written section by section as you scroll, like a database transaction: `BEGIN`, `INSERT`, `COMMIT`. Visitors who prefer reduced motion get the finished page at once.
+- **Scene.** 3,600 instanced boxes in raw WebGL 2, with planar stencil shadows. The same boxes form a warehouse, ERP modules, a database, balanced volumes, API traffic and server racks as the visitor scrolls.
+- **Swarm.** Cursors with spring physics that carry headings into place and work around the scene.
+- **Transaction model.** An order followed from request to ledger, with commit and rollback paths.
+- **Capacity model.** An M/M/c queue (Erlang C) that recalculates response time, utilization and throughput as the workload changes.
+- **Themes.** Light and dark, stored per visitor. Visitors who prefer reduced motion get a static page, and the content works without WebGL or JavaScript.
 
-## Files
-
-| Path | What it holds |
+| Path | Contents |
 | --- | --- |
-| `index.html` | All text and drawings |
-| `assets/css/site.css` | Layout, colours, animation |
-| `assets/js/main.js` | Page build, order trace, module map, row counter |
-| `assets/fonts/` | Archivo and Spline Sans Mono, both under the SIL Open Font License |
-| `my-portfolio/` | Sends visitors from the old address to the new one |
+| `index.html` | Content and diagrams |
+| `assets/css/site.css` | Layout, themes, motion |
+| `assets/js/scene.js` | WebGL scene |
+| `assets/js/main.js` | Swarm, transaction and capacity models, controls |
+| `assets/fonts/` | Mona Sans and JetBrains Mono, SIL Open Font License |
+| `my-portfolio/` | Redirect from the previous address |
 
-Plain HTML, CSS and JavaScript. There is no build step and no library. To run it locally:
-
-```
-python3 -m http.server 8000
-```
+Run locally with `python3 -m http.server 8000`.
