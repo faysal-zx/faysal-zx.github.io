@@ -195,6 +195,9 @@ code{font:inherit}
 .stack-list>div{padding:20px 0 24px;border-top:1px solid var(--line)}
 .stack-list dt{font-weight:600}
 .stack-list dd{margin-top:4px;color:var(--soft)}
+.edu{margin-top:8px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;line-height:1.45;color:var(--soft)}
+.edu h3{font-size:15px;font-weight:600;letter-spacing:0;line-height:1.45;color:var(--ink)}
+.edu ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 48px;margin-top:6px}
 
 /* Contact */
 .contact{margin-top:clamp(80px,10vw,150px);background:var(--accent-fill);color:var(--on-accent)}
@@ -245,6 +248,7 @@ code{font:inherit}
   .three{grid-template-columns:1fr}
   .pair{grid-template-columns:1fr}
   .past{grid-template-columns:1fr;gap:22px}
+  .edu ul{grid-template-columns:1fr}
   #expertise{scroll-margin-top:calc(31svh - 22px)}
 }
 @media(max-width:680px){
