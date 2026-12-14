@@ -1,366 +1,289 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohaiminul Islam Faysal | ERP Specialist and Lead Software Developer</title>
-<meta name="description" content="Lead Software Developer and IT Executive at MISB. I build ERP systems and the databases, APIs and servers underneath them.">
+<title>Mohaiminul Islam Faysal | ERP Architect and Lead Software Developer</title>
+<meta name="description" content="Lead Software Developer & IT Executive at MISB. ERP platforms engineered from interface to infrastructure: application, data, APIs and production servers.">
 <meta name="author" content="Mohaiminul Islam Faysal">
-<meta name="theme-color" content="#0b120f">
+<meta name="theme-color" content="#e9ebee">
 <link rel="canonical" href="https://faysal-zx.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://faysal-zx.github.io/">
-<meta property="og:title" content="Mohaiminul Islam Faysal, ERP Specialist and Lead Software Developer">
-<meta property="og:description" content="I build the ERP, and everything under it: databases, APIs, servers and the path every number takes.">
+<meta property="og:title" content="Mohaiminul Islam Faysal, Lead Software Developer & IT Executive">
+<meta property="og:description" content="ERP platforms engineered from interface to infrastructure.">
 <meta property="og:image" content="https://faysal-zx.github.io/assets/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
-/* Hide-then-build only when scripts run; show everything if main.js never arrives. */
-document.documentElement.classList.add('js');
-setTimeout(function(){ if(!window.siteReady) document.documentElement.classList.remove('js'); }, 3000);
+(function (d) {
+  d.classList.add('js');
+  try { var t = localStorage.getItem('theme'); if (t) d.dataset.theme = t; } catch (e) {}
+  setTimeout(function () { if (!window.siteReady) d.classList.remove('js'); }, 3000);   /* never leave the page hidden */
+})(document.documentElement);
 </script>
+<script src="assets/js/scene.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Mohaiminul Islam Faysal","url":"https://faysal-zx.github.io/","jobTitle":"Lead Software Developer & IT Executive","worksFor":{"@type":"Organization","name":"MISB"},"email":"mailto:it.faysal.dev@gmail.com","sameAs":["https://github.com/faysal-zx"],"knowsAbout":["ERP systems","Database architecture","Data reconciliation","Backend architecture","API development","Server performance"]}
+{"@context":"https://schema.org","@type":"Person","name":"Mohaiminul Islam Faysal","url":"https://faysal-zx.github.io/","jobTitle":"Lead Software Developer & IT Executive","worksFor":{"@type":"Organization","name":"MISB"},"email":"mailto:it.faysal.dev@gmail.com","sameAs":["https://github.com/faysal-zx"],"knowsAbout":["Enterprise resource planning","Database architecture","Query optimization","Backend architecture","API development","Server performance","Application security"]}
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <div class="shell top-in">
-    <a class="brand" href="#main" aria-label="Faysal, back to top">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x=".75" y=".75" width="30.5" height="30.5" rx="7" /><path class="dr" d="M9 12.5h14"/><path class="cr" d="M9 19.5h14"/></svg>
-      Faysal
-    </a>
+  <a class="brand" href="#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M2 13h9v9H2z"/><path class="m2" d="M13 13h9v9h-9z"/><path class="m3" d="M13 2h9v9h-9z"/></svg><span>Mohaiminul Islam Faysal</span></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#expertise">Expertise</a>
+    <a href="#work">Work</a>
+    <a href="#engineering">Engineering</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="top-tools">
+    <button class="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Main">
-      <a href="#expertise">Expertise</a>
-      <a href="#order">Behind the scenes</a>
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a class="nav-cta" href="#contact">Contact</a>
-    </nav>
   </div>
 </header>
 
 <main id="main">
 
-<!-- Hero -->
-<section class="hero shell" data-section="hero">
-  <div class="hero-copy">
-    <p class="who" data-b><strong>Mohaiminul Islam Faysal</strong><span>Lead Software Developer &amp; IT Executive at MISB</span></p>
-    <h1><span data-b="words">I build the ERP,</span> <span data-b="words">and everything</span> <em data-b="words">under it.</em></h1>
-    <p class="lede" data-b>ERP systems are my main work: orders, stock, targets and reports for teams who sell in the field. I also run what sits behind the screen, from the database and the APIs to the server they share.</p>
-    <div class="actions" data-b>
-      <a class="btn solid" href="#work">See my work</a>
-      <a class="btn line" href="#order">Follow one order</a>
-    </div>
-  </div>
+<!-- The scene stays in place while the disciplines scroll past it -->
+<div class="stage">
+  <div class="sky"><canvas id="scene" aria-hidden="true"></canvas></div>
 
-  <div class="stack" data-b>
-    <svg viewBox="0 0 640 650" role="img" aria-label="Four layers stacked on top of each other: ERP screens, APIs, database and servers, with one order travelling down through all of them and back.">
-      <defs>
-        <radialGradient id="glow"><stop offset="0" stop-color="#cdf56a" stop-opacity=".2"/><stop offset="1" stop-color="#cdf56a" stop-opacity="0"/></radialGradient>
-        <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2a21"/><stop offset="1" stop-color="#101914"/></linearGradient>
-      </defs>
-      <ellipse cx="226" cy="350" rx="300" ry="300" fill="url(#glow)"/>
-
-      <!-- Servers -->
-      <g class="layer l4"><g transform="matrix(.866 .5 -.866 .5 226 388)">
-        <rect class="plate" width="230" height="230" rx="10"/>
-        <g class="ink"><rect x="22" y="24" width="186" height="36" rx="5"/><rect x="22" y="74" width="186" height="36" rx="5"/><rect x="22" y="124" width="186" height="36" rx="5"/><rect x="22" y="174" width="186" height="36" rx="5"/></g>
-        <g class="soft"><path d="M36 42h70M36 92h96M36 142h50M36 192h82"/></g>
-        <g class="led"><circle cx="192" cy="42" r="4"/><circle cx="192" cy="92" r="4"/><circle cx="192" cy="142" r="4"/><circle cx="192" cy="192" r="4"/></g>
-      </g>
-      <g class="tag"><path d="M425 503h34"/><text x="470" y="500">Servers</text><text class="sub" x="470" y="521">load, jobs, backups</text></g></g>
-
-      <!-- Database -->
-      <g class="layer l3"><g transform="matrix(.866 .5 -.866 .5 226 268)">
-        <rect class="plate" width="230" height="230" rx="10"/>
-        <g class="ink"><rect x="20" y="22" width="84" height="84" rx="5"/><rect x="132" y="40" width="80" height="66" rx="5"/><rect x="60" y="138" width="110" height="72" rx="5"/></g>
-        <g class="head"><path d="M20 40h84M132 58h80M60 156h110"/></g>
-        <g class="soft"><path d="M32 56h58M32 72h44M32 88h52M144 74h52M144 90h36M72 172h84M72 190h60"/></g>
-        <path class="key" d="M104 64h28M84 106v32M172 106v22h-30v10"/>
-      </g>
-      <g class="tag"><path d="M425 383h34"/><text x="470" y="380">Database</text><text class="sub" x="470" y="401">keys, locks, history</text></g></g>
-
-      <!-- APIs -->
-      <g class="layer l2"><g transform="matrix(.866 .5 -.866 .5 226 148)">
-        <rect class="plate" width="230" height="230" rx="10"/>
-        <path class="key" d="M115 115 48 48M115 115h74M115 115 52 186M115 115l64 66M115 115 176 46"/>
-        <g class="node"><circle cx="48" cy="48" r="12"/><circle cx="189" cy="115" r="12"/><circle cx="52" cy="186" r="12"/><circle cx="179" cy="181" r="12"/><circle cx="176" cy="46" r="12"/></g>
-        <rect class="hub" x="91" y="91" width="48" height="48" rx="10"/>
-      </g>
-      <g class="tag"><path d="M425 263h34"/><text x="470" y="260">APIs</text><text class="sub" x="470" y="281">who, what, how often</text></g></g>
-
-      <!-- Screens -->
-      <g class="layer l1"><g transform="matrix(.866 .5 -.866 .5 226 28)">
-        <rect class="plate" width="230" height="230" rx="10"/>
-        <path class="head" d="M0 26h230M58 26v204"/>
-        <g class="soft"><path d="M14 46h30M14 62h22M14 78h28M14 94h18M14 110h26M74 138h140M74 156h140M74 174h140M74 192h140M74 210h100"/></g>
-        <g class="bars"><path d="M84 116V92M104 116V76M124 116V84M144 116V62M164 116V70M184 116V48M204 116V56"/></g>
-      </g>
-      <g class="tag"><path d="M425 143h34"/><text x="470" y="140">ERP screens</text><text class="sub" x="470" y="161">what people see</text></g></g>
-
-      <circle class="order-dot" cx="226" cy="143" r="7"/>
-    </svg>
-  </div>
-</section>
-
-<section class="facts shell" data-section="facts" aria-label="Measured results">
-  <div data-b><strong>45 pages</strong><p>of an old PHP back office rebuilt in React and FastAPI, with every total checked against the original</p></div>
-  <div data-b><strong>11.6 s to 2.3 s</strong><p>for a full month of the sales summary, with exactly the same output</p></div>
-  <div data-b><strong>2 countries</strong><p>Malaysia and the UAE, each with its own ERP, currency and clock</p></div>
-</section>
-
-<!-- Expertise -->
-<section class="shell block" id="expertise" data-section="expertise">
-  <h2 data-b="words">ERP is the main job. These are the layers that hold it up.</h2>
-
-  <div class="erp">
-    <div class="erp-text" data-b>
-      <h3>ERP systems and development</h3>
-      <p>I build the back office a sales business works in all day, and I automate the steps people used to do by hand. Each module feeds the next, so a change in one has to stay true in all of them.</p>
-      <p class="map-note" id="mapNote" aria-live="polite"></p>
-      <p class="fine">Pick another module on the map.</p>
-    </div>
-    <div class="erp-map" data-b>
-      <svg viewBox="0 0 600 450" aria-label="Map of ERP modules around the sales order" role="group">
-        <rect class="fence" x="8" y="8" width="584" height="434" rx="26"/>
-        <g class="edges">
-          <path data-e="customers orders" d="M120 100 300 225"/>
-          <path data-e="visits orders" d="M300 86V225"/>
-          <path data-e="targets orders" d="M480 100 300 225"/>
-          <path data-e="orders inventory" d="M300 225 120 345"/>
-          <path data-e="orders payments" d="M300 225V358"/>
-          <path data-e="orders reports" d="M300 225 480 345"/>
-          <path data-e="targets reports" d="M480 100V345"/>
-          <path data-e="customers inventory" class="weak" d="M120 100V345"/>
-        </g>
-        <g class="mods">
-          <g tabindex="0" role="button" data-m="customers"><circle cx="120" cy="100" r="13"/><text x="120" y="70">Customers</text></g>
-          <g tabindex="0" role="button" data-m="visits"><circle cx="300" cy="86" r="13"/><text x="300" y="56">Field visits</text></g>
-          <g tabindex="0" role="button" data-m="targets"><circle cx="480" cy="100" r="13"/><text x="480" y="70">Targets</text></g>
-          <g tabindex="0" role="button" data-m="orders" class="core"><circle cx="300" cy="225" r="30"/><text x="346" y="232" class="start">Sales orders</text></g>
-          <g tabindex="0" role="button" data-m="inventory"><circle cx="120" cy="345" r="13"/><text x="120" y="386">Inventory</text></g>
-          <g tabindex="0" role="button" data-m="payments"><circle cx="300" cy="358" r="13"/><text x="300" y="399">Payments</text></g>
-          <g tabindex="0" role="button" data-m="reports"><circle cx="480" cy="345" r="13"/><text x="480" y="386">Reports</text></g>
-        </g>
-      </svg>
-    </div>
-  </div>
-
-  <ul class="skills">
-    <li data-b><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/><path class="a" d="M41 24a17 17 0 0 1-17 17M24 41l5-4M24 41l5 4"/></svg><div><h3>Business process automation</h3><p>Nightly catalogs, weekly customer advice and daily report cards that nobody has to remember to run.</p></div></li>
-    <li data-b><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="7" width="17" height="15" rx="2"/><rect x="27" y="26" width="16" height="15" rx="2"/><path d="M5 12.5h17M27 31.5h16"/><path class="a" d="M22 16h13v10"/></svg><div><h3>Database design and architecture</h3><p>Tables, keys and history laid out so the important rules live in the database, not only in the code.</p></div></li>
-    <li data-b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M15 40h18"/><path class="a" d="M8 15h32"/><path d="M8 15 3 28h10zM40 15l-5 13h10z"/></svg><div><h3>Data balancing and optimization</h3><p>Orders, stock, payments and reports must give the same total. When they don’t, I trace the difference to its cause.</p></div></li>
-    <li data-b><svg viewBox="0 0 48 48" aria-hidden="true"><path class="a" d="M24 13 12 24M24 13l12 11M12 24 6 36M12 24l6 12M36 24l-6 12M36 24l6 12"/><circle cx="24" cy="11" r="4"/><circle cx="12" cy="24" r="4"/><circle cx="36" cy="24" r="4"/><circle cx="6" cy="38" r="3"/><circle cx="18" cy="38" r="3"/><circle cx="30" cy="38" r="3"/><circle cx="42" cy="38" r="3"/></svg><div><h3>Data structures and data handling</h3><p>The right shape for each job: maps for lookups, id windows for date ranges, compact rows for very long tables.</p></div></li>
-    <li data-b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 41h36"/><path d="M10 41V29M18 41V19M26 41V25M34 41V22M41 41V27"/><path class="a" d="M5 12h38" stroke-dasharray="4 4"/></svg><div><h3>Server load and performance</h3><p>Heavy work moves to quiet hours, finished results are cached, and a page is sent only what it shows.</p></div></li>
-    <li data-b><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="17" y="5" width="14" height="10" rx="2"/><path class="a" d="M24 15v9M9 33v-9h30v9M24 24v9"/><rect x="3" y="33" width="12" height="10" rx="2"/><rect x="18" y="33" width="12" height="10" rx="2"/><rect x="33" y="33" width="12" height="10" rx="2"/></svg><div><h3>Backend architecture and scaling</h3><p>Reports, writes and background jobs are kept apart, so one busy part doesn’t slow down the others.</p></div></li>
-    <li data-b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 10 5 24l11 14M32 10l11 14-11 14"/><path class="a" d="M17 24h14M26 19l5 5-5 5"/></svg><div><h3>API development and integration</h3><p>Versioned APIs with their own keys for mobile apps and other systems, and guides people can follow.</p></div></li>
-    <li data-b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 8 11v12c0 10 7 17 16 20 9-3 16-10 16-20V11z"/><path class="a" d="m16 24 6 6 11-12"/></svg><div><h3>Reliability and security</h3><p>Access is checked on the server for every request, reports can’t write, and each release has a way back.</p></div></li>
-  </ul>
-</section>
-
-<!-- One order -->
-<section class="shell block" id="order" data-section="order">
-  <div class="head-row">
-    <h2 data-b="words">What happens after someone taps Save</h2>
-    <p data-b>The screen shows one green tick. This is the work behind it. Send the order, then send one that has to fail.</p>
-  </div>
-
-  <div class="trace" data-b>
-    <div class="trace-main">
-      <div class="trace-bar">
-        <button class="btn solid small" type="button" data-run="ok">Send an order</button>
-        <button class="btn line small" type="button" data-run="fail">Send one that fails</button>
-        <span class="clock"><b id="clock">0</b> ms</span>
+  <section class="chapter hero" data-form="0">
+    <div class="col">
+      <p class="role" data-in>Lead Software Developer &amp; IT Executive, MISB</p>
+      <h1><span data-in>ERP platforms,</span> <span data-in>engineered from</span> <span data-in>interface to</span> <span data-in>infrastructure.</span></h1>
+      <p class="lede" data-in>I design, build and operate the systems behind sales, inventory and field operations in Malaysia and the UAE: the application, the data model, the APIs and the servers they run on.</p>
+      <div class="actions" data-in>
+        <a class="btn solid" href="#work">View selected work</a>
+        <a class="btn line" href="#contact">Get in touch</a>
       </div>
-      <ol class="spans" id="spans"></ol>
-      <p class="fine">Timings are illustrative.</p>
     </div>
-    <aside class="books" aria-label="What changes in the books">
-      <div class="explain" aria-live="polite"><h3 id="exTitle"></h3><p id="exText"></p></div>
-      <table>
-        <caption>The books during this order</caption>
-        <tbody>
-          <tr><th scope="row">Order lines saved</th><td id="bLines">0</td></tr>
-          <tr><th scope="row">Cartons in stock</th><td id="bStock">240</td></tr>
-          <tr><th scope="row">Customer owes</th><td id="bOwes">1,150.00</td></tr>
-          <tr><th scope="row">Debit minus credit</th><td id="bDiff">0.00</td></tr>
-        </tbody>
-      </table>
-      <p class="state" id="bState">Nothing sent yet</p>
-    </aside>
-  </div>
-</section>
+  </section>
+
+  <div id="expertise"></div>
+  <section class="chapter" data-form="1">
+    <div class="col">
+      <h2 data-in>ERP development and process automation</h2>
+      <p data-in>My primary specialization. Sales, inventory, targets, customers and field reporting delivered as one connected platform, with recurring work such as catalogues, customer scoring and management reports running on schedule.</p>
+      <ul data-in><li>Sales orders and payments</li><li>Inventory and catalogue</li><li>Targets and performance</li><li>Role-based administration</li></ul>
+    </div>
+  </section>
+  <section class="chapter" data-form="2">
+    <div class="col">
+      <h2 data-in>Database design and architecture</h2>
+      <p data-in>Schemas, constraints and indexes shaped by how the business reads and writes. Integrity rules are enforced in the database, so they hold regardless of which application connects.</p>
+      <ul data-in><li>Schema and index design</li><li>Query plan analysis</li><li>Reporting tables</li><li>Concurrency control</li></ul>
+    </div>
+  </section>
+  <section class="chapter" data-form="3">
+    <div class="col">
+      <h2 data-in>Data balancing and optimization</h2>
+      <p data-in>Orders, stock, payments and reports reconciled to a single set of figures. Differences are traced to their root cause and corrected at source, never adjusted in the report.</p>
+      <ul data-in><li>Cross-module reconciliation</li><li>Transaction design</li><li>Efficient data structures</li><li>Result verification</li></ul>
+    </div>
+  </section>
+  <section class="chapter" data-form="4">
+    <div class="col">
+      <h2 data-in>Backend architecture and API integration</h2>
+      <p data-in>Authenticated, documented services shared by the back office and mobile applications. Reads, writes and background jobs are separated, so load on one does not degrade the others.</p>
+      <ul data-in><li>REST API design</li><li>Authentication and scoping</li><li>Concurrency-safe writes</li><li>Documentation and test suites</li></ul>
+    </div>
+  </section>
+  <section class="chapter" data-form="5">
+    <div class="col">
+      <h2 data-in>Server performance, reliability and security</h2>
+      <p data-in>Production Linux servers managed from deployment to recovery. Workloads are profiled, cached and scheduled to keep response times stable, and access is verified on every request.</p>
+      <ul data-in><li>Load and capacity management</li><li>Caching strategy</li><li>Service isolation, least privilege</li><li>Backup and rollback</li></ul>
+    </div>
+  </section>
+</div>
 
 <!-- Work -->
-<section class="shell block" id="work" data-section="work">
-  <div class="head-row">
-    <h2 data-b="words">Systems people use every working day</h2>
-    <p data-b>Built for a live sales business, so the drawings here stand in for real screens and data.</p>
-  </div>
+<section class="wrap" id="work">
+  <header class="sec"><h2 data-in>Selected work</h2><p data-in>Production systems delivered at MISB, and the tooling I build around them. Diagrams are simplified to protect company data.</p></header>
 
-  <div class="cases">
-    <article class="case wide" data-b>
-      <div class="case-text">
-        <h3>ERP back office, rebuilt twice</h3>
-        <p>One system for Malaysia and one for the UAE, covering sales, inventory, targets, customers, field reports and user access. The UAE version alone replaced 45 pages and about 40,000 lines of PHP.</p>
-        <p>The old system stayed on until the new one gave the same numbers. Exports were compared byte for byte.</p>
-        <p class="stacked">React, TypeScript, FastAPI, MySQL, Apache</p>
-      </div>
-      <svg class="art" viewBox="0 0 640 400" aria-hidden="true">
-        <g class="win back"><rect x="150" y="26" width="450" height="290" rx="12"/><path class="rule" d="M150 56h450"/><path class="warm" d="M532 92h44M532 152h44M532 212h44"/><path class="dim" d="M532 110h28M532 170h36M532 230h24"/></g>
-        <g class="win"><rect x="40" y="84" width="470" height="292" rx="12"/><path class="rule" d="M40 114h470M138 114v262"/>
-          <path class="dim" d="M58 138h56M58 158h40M58 178h50M58 198h34M58 218h52M58 238h44M58 258h30"/>
-          <path class="lime thick" d="M162 142h62M248 142h62M334 142h62M420 142h62"/><path class="dim" d="M162 158h38M248 158h44M334 158h30M420 158h40"/>
-          <path class="line-chart" pathLength="1" d="M162 250 196 232 230 240 264 212 298 222 332 198 366 206 400 184 434 192 482 176"/>
-          <path class="rule" d="M162 268h320M162 290h320M162 312h320M162 334h320M162 356h320"/>
-          <path class="dim" d="M162 279h80M290 279h40M380 279h30M450 279h32M162 301h64M290 301h34M380 301h38M450 301h32M162 323h90M290 323h44M380 323h26M450 323h32M162 345h72M290 345h30M380 345h34M450 345h32"/></g>
-      </svg>
-    </article>
-
-    <article class="case" data-b>
-      <svg class="art" viewBox="0 0 400 240" aria-hidden="true" id="weeks"></svg>
-      <div class="case-text">
-        <h3>Reports that run themselves</h3>
-        <p>Scheduled jobs read four weeks of orders and visits, score every customer and write one line of advice for the salesman, in Bangla. A full week takes under 90 seconds.</p>
-        <p class="stacked">Python, SQL, cron, PDF and Excel output</p>
-      </div>
-    </article>
-
-    <article class="case" data-b>
-      <svg class="art" viewBox="0 0 400 240" aria-hidden="true">
-        <g class="lanes"><path d="M20 30h150l40 78M20 56h150l36 58M20 82h150l34 36M20 108h190M20 134h190M20 160h150l34-36M20 186h150l36-58M20 212h150l40-78"/></g>
-        <path class="pass" pathLength="1" d="M20 108h360"/>
-        <rect class="gate" x="206" y="62" width="10" height="118" rx="5"/>
-        <text x="380" y="94" text-anchor="end" class="ok">1 accepted</text><text x="380" y="146" text-anchor="end" class="no">7 refused</text>
-      </svg>
-      <div class="case-text">
-        <h3>APIs for the sales app</h3>
-        <p>Event tracking, break times and daily advice for the mobile app. One rule says a salesman has one break running at a time. I sent eight starts at once and the database let exactly one through.</p>
-        <p class="stacked">PHP, FastAPI, MySQL, API keys, Postman</p>
-      </div>
-    </article>
-
-    <article class="case" data-b>
-      <svg class="art" viewBox="0 0 400 240" aria-hidden="true">
-        <g class="roads"><path d="M0 60h400M0 128h400M0 196h400M70 0v240M160 0v240M250 0v240M340 0v240M0 10 400 226"/></g>
-        <path class="route" pathLength="1" d="M34 196 70 196 70 128 160 128 160 60 250 60 250 128 340 128 340 60"/>
-        <path class="detour" d="M250 128V196h44"/>
-        <g class="stops"><circle cx="34" cy="196" r="7"/><circle cx="70" cy="128" r="7"/><circle cx="160" cy="60" r="7"/><circle cx="250" cy="128" r="7"/><circle cx="340" cy="60" r="7"/></g>
-        <circle class="off" cx="294" cy="196" r="7"/>
-      </svg>
-      <div class="case-text">
-        <h3>Route map for field teams</h3>
-        <p>Each salesman’s day drawn on a map, stop by stop, with off-route visits in red and the distance driven next to the distance planned. Managers see only their own team.</p>
-        <p class="stacked">Leaflet, OpenStreetMap, FastAPI</p>
-      </div>
-    </article>
-
-    <article class="case wide tools" data-b>
-      <div class="case-text">
-        <h3>Apps and tools across platforms</h3>
-        <dl>
-          <div><dt>FlightDeck</dt><dd>Turns an Android tablet into a desktop, with a taskbar, real windows and a phone as the touchpad.</dd></div>
-          <div><dt>Warden</dt><dd>Approves or refuses commands on my laptop from my phone, and locks the machine from anywhere.</dd></div>
-          <div><dt>XPad Code</dt><dd>A light code editor for Android with terminals, SSH, database access and an encrypted vault.</dd></div>
-          <div><dt>ERP on Android</dt><dd>One app that opens both the Malaysia and the UAE systems.</dd></div>
-        </dl>
-        <p class="stacked">Java, Android SDK, Python, Linux</p>
-      </div>
-      <svg class="art" viewBox="0 0 520 380" aria-hidden="true">
-        <g class="win"><rect x="24" y="36" width="400" height="262" rx="18"/><rect x="50" y="62" width="190" height="130" rx="8"/><path class="rule" d="M50 82h190"/><rect x="206" y="112" width="190" height="130" rx="8"/><path class="rule" d="M206 132h190"/><path class="dim" d="M66 102h96M66 120h70M66 138h84M224 154h120M224 172h90M224 190h140M224 208h70"/></g>
-        <g class="dock"><rect x="138" y="258" width="172" height="28" rx="14"/><circle cx="160" cy="272" r="7"/><circle cx="184" cy="272" r="7"/><circle cx="208" cy="272" r="7"/><circle cx="232" cy="272" r="7"/><circle cx="256" cy="272" r="7"/><circle cx="280" cy="272" r="7"/></g>
-        <g class="win phone"><rect x="392" y="196" width="100" height="164" rx="16"/><path class="rule" d="M392 318h100M442 318v42"/></g>
-        <path class="ptr" d="m432 246 0 26 7-6 5 11 6-3-5-10h9z"/>
-      </svg>
-    </article>
-  </div>
-
-  <p class="early" data-b>Earlier practice projects: <a href="https://ema-john-simply.web.app/">an online store</a>, <a href="https://gallant-mayer-0a325f.netlify.app/">a travel booking site</a> and <a href="https://faysal-zx.github.io/e-school/e-school.html">a school page</a>. The rest is on <a href="https://github.com/faysal-zx">GitHub</a>.</p>
-</section>
-
-<!-- Load -->
-<section class="shell block" id="load" data-section="load">
-  <div class="load">
-    <div class="load-text">
-      <h2 data-b="words">Same answer, fewer rows read</h2>
-      <p data-b>Someone asks for this month’s sales. Each square is one day of orders, 1,250 rows. How much the server works depends on how the question is asked.</p>
-      <div class="modes" role="group" aria-label="How to run the query" data-b>
-        <button type="button" data-mode="full" aria-pressed="true">Read everything</button>
-        <button type="button" data-mode="range" aria-pressed="false">Use an index</button>
-        <button type="button" data-mode="cache" aria-pressed="false">Keep finished days</button>
-      </div>
-      <div class="reading" data-b><strong id="rows">1,200,000</strong><span>rows read</span><p id="rowsNote" aria-live="polite">Goes through 960 days to answer a question about 30 of them.</p></div>
+  <article class="case lead" data-up>
+    <div class="case-head">
+      <h3>Multi-market ERP platform</h3>
+      <p>MISB, Malaysia and UAE. Architecture, development and operations.</p>
     </div>
-    <canvas id="grid" data-b role="img" aria-label="960 squares, one for each day of orders. The squares that the query reads light up."></canvas>
+    <div class="flow" role="img" aria-label="Clients connect through a secured gateway to the service layer, which reads and writes the database and runs scheduled jobs.">
+      <div><b>Clients</b><span>Back office</span><span>Android app</span><span>Public catalogue</span></div>
+      <div><b>Gateway</b><span>TLS, reverse proxy</span><span>Static delivery</span></div>
+      <div class="hot"><b>Services</b><span>Access control</span><span>Reporting</span><span>Transactions</span></div>
+      <div><b>Data</b><span>Read-only sessions</span><span>Audited writer</span><span>Result cache</span></div>
+      <div><b>Scheduled</b><span>Catalogues</span><span>Customer scoring</span><span>Report cards</span></div>
+    </div>
+    <div class="three">
+      <div><h4>Challenge</h4><p>Two legacy back offices, each sharing a live database with the sales application. Reports had become slow, and neither system could be taken offline for a rewrite.</p></div>
+      <div><h4>Approach</h4><p>A React and FastAPI platform introduced beside the legacy system, module by module. Every report was verified against the original before users were moved across.</p></div>
+      <div><h4>Outcome</h4><p>One architecture now serves both markets, each with its own currency, time zone and rules. Access is scoped per user, and monthly sales reporting runs five times faster.</p></div>
+    </div>
+    <p class="tech">React, TypeScript, Python, FastAPI, MySQL, Apache, Linux</p>
+  </article>
+
+  <div class="pair">
+    <article class="case" data-up>
+      <h3>Sales intelligence pipeline</h3>
+      <div class="flow tight" role="img" aria-label="Orders, visits and targets are scored and turned into recommendations.">
+        <div><b>Input</b><span>Orders</span><span>Visits</span><span>Targets</span></div>
+        <div class="hot"><b>Process</b><span>Growth, recency</span><span>Scoring rules</span></div>
+        <div><b>Delivery</b><span>ERP</span><span>API</span><span>Mobile</span></div>
+      </div>
+      <p>A scheduled pipeline evaluates four weeks of activity for every active customer and issues a specific recommendation to the responsible salesperson, in Bangla. A full weekly run completes in under 90 seconds and recovers on its own if a run is missed.</p>
+      <p class="tech">Python, SQL, scheduled jobs, Excel and PDF output</p>
+    </article>
+
+    <article class="case" data-up>
+      <h3>Mobile sales APIs</h3>
+      <div class="flow tight" role="img" aria-label="Eight simultaneous requests reach a database constraint. One is committed and seven are rejected.">
+        <div><b>8 requests</b><span class="many"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="hot"><b>Constraint</b><span>One active record</span><span>Per salesperson</span></div>
+        <div><b>Result</b><span class="good">1 committed</span><span>7 rejected</span></div>
+      </div>
+      <p>Activity tracking, time recording and recommendation services for the field application. Business rules are enforced by database constraints and verified under concurrent load, so duplicate submissions cannot create conflicting records.</p>
+      <p class="tech">PHP, FastAPI, MySQL, API keys, Postman</p>
+    </article>
+
+    <article class="case" data-up>
+      <h3>Route intelligence</h3>
+      <svg class="map" viewBox="0 0 560 230" aria-hidden="true">
+        <path class="road" d="M-10 52h580M-10 122h580M-10 192h580M84-10v250M196-10v250M308-10v250M420-10v250M508-10v250"/>
+        <path class="plan" d="M40 192h44v-70h112V52h112v70h112V52h88"/>
+        <path class="real" pathLength="1" d="M40 192h44v-70h112V52h112v140h112V52h88"/>
+        <g class="stop"><path d="M33 185h14v14H33zM77 115h14v14H77zM189 45h14v14h-14zM413 45h14v14h-14zM501 45h14v14h-14z"/></g>
+        <path class="miss" d="M356 184h16v16h-16z"/>
+      </svg>
+      <p>Daily field routes reconstructed from visit data, comparing planned and actual travel with off-route stops identified. Each manager’s view is restricted to their own team on the server.</p>
+      <p class="tech">Leaflet, OpenStreetMap, FastAPI</p>
+    </article>
+
+    <article class="case" data-up>
+      <h3>Android platform and developer tooling</h3>
+      <dl class="apps">
+        <div><dt>FlightDeck</dt><dd>Launcher that gives Android tablets a desktop environment with resizable windows and a secure wireless touchpad.</dd></div>
+        <div><dt>Warden</dt><dd>Remote approval for AI coding agents. Every command is reviewed and authorized from a phone.</dd></div>
+        <div><dt>XPad Code</dt><dd>Mobile development environment with terminals, SSH, database clients and an encrypted credential vault.</dd></div>
+      </dl>
+      <p class="tech">Java, Android SDK, Python, Linux</p>
+    </article>
   </div>
 </section>
 
-<!-- Rules -->
-<section class="shell block rules" data-section="rules">
-  <h2 data-b="words">How I change a system that’s already live</h2>
-  <ul>
-    <li data-b><h3>Measure first</h3><p>A query is timed on real data before it ships, and the numbers are written down.</p></li>
-    <li data-b><h3>Try it on a copy</h3><p>New code runs beside the live system and gets compared with it before the switch.</p></li>
-    <li data-b><h3>Read-only unless it has to write</h3><p>Reports can’t change data. The few pages that save do it in one transaction, with a log.</p></li>
-    <li data-b><h3>Old and new must agree</h3><p>A rebuild is finished when the totals match, not when the page looks finished.</p></li>
-    <li data-b><h3>Keep a way back</h3><p>Every release has a backup, and undoing it is a step I’ve already planned.</p></li>
-  </ul>
+<!-- Engineering -->
+<section class="wrap" id="engineering">
+  <header class="sec"><h2 data-in>Engineering in detail</h2><p data-in>Two working models of decisions that determine whether an ERP stays correct and responsive.</p></header>
+
+  <article class="lab" data-up>
+    <div class="lab-head">
+      <div><h3>Transaction integrity</h3><p>One sales order, from request to ledger. Switch to the rollback path to see a conflict handled.</p></div>
+      <div class="seg" role="group" aria-label="Transaction path"><button type="button" data-run="ok" aria-pressed="true">Commit</button><button type="button" data-run="fail" aria-pressed="false">Rollback</button></div>
+    </div>
+    <div class="txn">
+      <ol class="steps" id="steps"></ol>
+      <div class="detail">
+        <div class="explain" aria-live="polite"><h4 id="exTitle"></h4><p id="exText"></p></div>
+        <pre><code id="exCode"></code></pre>
+        <table>
+          <caption class="sr">State of the books</caption>
+          <tbody>
+            <tr><th scope="row">Order lines</th><td id="bLines">0</td></tr>
+            <tr><th scope="row">Stock on hand</th><td id="bStock">240</td></tr>
+            <tr><th scope="row">Receivable</th><td id="bOwes">1,150.00</td></tr>
+            <tr><th scope="row">Status</th><td id="bState">Idle</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
+
+  <article class="lab" data-up>
+    <div class="lab-head">
+      <div><h3>Capacity planning</h3><p>Response time rises sharply as a service approaches saturation. Adjust the workload to find where caching, faster queries or more workers make the difference.</p></div>
+    </div>
+    <div class="cap">
+      <form class="knobs" id="knobs">
+        <label><span>Traffic</span><output data-for="rate"></output><input type="range" name="rate" min="10" max="600" step="5" value="180"></label>
+        <label><span>Workers</span><output data-for="workers"></output><input type="range" name="workers" min="1" max="16" step="1" value="8"></label>
+        <label><span>Query time</span><output data-for="query"></output><input type="range" name="query" min="5" max="150" step="1" value="60"></label>
+        <label><span>Cache hit rate</span><output data-for="cache"></output><input type="range" name="cache" min="0" max="95" step="1" value="40"></label>
+      </form>
+      <div class="plot">
+        <canvas id="curve" role="img" aria-label="Mean response time against traffic for the chosen settings"></canvas>
+        <dl class="read" aria-live="polite">
+          <div><dt>Mean response</dt><dd id="capMean"></dd></div>
+          <div><dt>Utilization</dt><dd id="capLoad"></dd></div>
+          <div><dt>Maximum throughput</dt><dd id="capMax"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="tech">M/M/c queueing model, calculated in your browser. Cached requests are assumed to take 2 ms.</p>
+  </article>
+</section>
+
+<!-- Delivery -->
+<section class="wrap" id="delivery">
+  <header class="sec"><h2 data-in>Delivery method</h2><p data-in>How changes reach systems that a business depends on every day.</p></header>
+  <ol class="method" data-up>
+    <li><h3>Assess</h3><p>Profile the existing system, its data and its most expensive queries. Record a baseline.</p></li>
+    <li><h3>Design</h3><p>Define the data model, access rules and service boundaries before the interface.</p></li>
+    <li><h3>Verify</h3><p>Run new and existing systems in parallel and compare their results on production data.</p></li>
+    <li><h3>Release</h3><p>Deploy in stages, with backups in place and a rollback procedure ready.</p></li>
+  </ol>
 </section>
 
 <!-- Experience -->
-<section class="paper" id="experience" data-section="experience">
-  <div class="shell">
-    <h2 data-b="words">Experience</h2>
-    <ol class="ledger">
-      <li class="now" data-b><span class="when">Now</span><div><h3>Lead Software Developer &amp; IT Executive</h3><p>MISB</p></div><p class="note">Leading ERP development for Malaysia and the UAE: the back office, its databases and APIs, the servers it runs on and the mobile apps around it.</p></li>
-      <li data-b><span class="when">Earlier</span><div><h3>Software Developer</h3></div><p class="note">Agroverse Ltd.</p></li>
-      <li data-b><span class="when">Earlier</span><div><h3>UI/UX Designer</h3></div><p class="note"><a href="https://www.manaratfoundation.org.uk/">Manarat Foundation</a></p></li>
-      <li data-b><span class="when">2023 to 2024</span><div><h3>Head of Technical Team</h3></div><p class="note">International Student Society Bangladesh, UTM International</p></li>
-      <li data-b><span class="when">Training</span><div><h3>Certified Web Developer</h3></div><p class="note"><a href="https://web.programming-hero.com/home/">Programming Hero</a></p></li>
-    </ol>
-    <dl class="kit">
-      <div data-b><dt>Backend</dt><dd>Python, FastAPI, PHP, REST APIs</dd></div>
-      <div data-b><dt>Data</dt><dd>MySQL, SQL tuning, reporting tables, Excel and PDF pipelines</dd></div>
-      <div data-b><dt>Servers</dt><dd>Linux, Apache, systemd, cron, backups, staged releases</dd></div>
-      <div data-b><dt>Apps</dt><dd>React, TypeScript, JavaScript, HTML and CSS, Android with Java</dd></div>
-    </dl>
+<section class="wrap" id="experience">
+  <header class="sec"><h2 data-in>Experience</h2></header>
+  <div class="now" data-up>
+    <div><p class="when">Current position</p><h3>Lead Software Developer &amp; IT Executive</h3><p class="org">MISB</p></div>
+    <ul>
+      <li>Architecture and delivery of the ERP platform for Malaysia and the UAE</li>
+      <li>Database design, query optimization and reconciliation of production data</li>
+      <li>API layer for the back office and the mobile sales application</li>
+      <li>Server operations: releases, scheduled workloads, access control and recovery</li>
+    </ul>
   </div>
+  <ul class="past" data-up>
+    <li><h3>Software Developer</h3><p>Agroverse Ltd.</p></li>
+    <li><h3>UI/UX Designer</h3><p>Manarat Foundation</p></li>
+    <li><h3>Head of Technical Team</h3><p>International Student Society Bangladesh, UTM International, 2023 to 2024</p></li>
+  </ul>
+  <dl class="stack-list" data-up>
+    <div><dt>Backend</dt><dd>Python, FastAPI, PHP, Java, REST</dd></div>
+    <div><dt>Data</dt><dd>MySQL, SQL optimization, data modelling, ETL and reporting</dd></div>
+    <div><dt>Frontend</dt><dd>React, TypeScript, JavaScript, WebGL, Leaflet</dd></div>
+    <div><dt>Infrastructure</dt><dd>Linux, Apache, systemd, Git, SSH, scheduled workloads</dd></div>
+    <div><dt>Mobile</dt><dd>Android SDK, WebView applications, push notifications, Bluetooth HID</dd></div>
+    <div><dt>Practice</dt><dd>AI-assisted development with human approval, API testing, technical documentation</dd></div>
+  </dl>
 </section>
 
 <!-- Contact -->
-<section class="shell block contact" id="contact" data-section="contact">
-  <h2 data-b="words">Slow system, or numbers that don’t match? <em>Let’s talk.</em></h2>
-  <div class="reach" data-b>
-    <a class="mail" href="mailto:it.faysal.dev@gmail.com">it.faysal.dev@gmail.com</a>
-    <div class="actions">
-      <button class="btn solid" type="button" id="copy" data-mail="it.faysal.dev@gmail.com">Copy email</button>
-      <a class="btn line" href="https://wa.me/60102609729" rel="noopener">WhatsApp</a>
-      <a class="btn line" href="https://github.com/faysal-zx" rel="noopener">GitHub</a>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 data-in>Planning an ERP build, a migration or a performance review?</h2>
+    <div class="reach" data-up>
+      <a class="mail" href="mailto:it.faysal.dev@gmail.com">it.faysal.dev@gmail.com</a>
+      <div class="actions">
+        <button class="btn solid" type="button" id="copy" data-mail="it.faysal.dev@gmail.com">Copy email address</button>
+        <a class="btn line" href="https://wa.me/60102609729" rel="noopener">WhatsApp</a>
+        <a class="btn line" href="https://github.com/faysal-zx" rel="noopener">GitHub</a>
+      </div>
     </div>
+    <footer><p>© 2026 Mohaiminul Islam Faysal</p><p>Designed and built from scratch with WebGL 2, no frameworks.</p></footer>
   </div>
 </section>
 </main>
 
-<footer class="shell foot">
-  <p>Mohaiminul Islam Faysal, 2026</p>
-  <button type="button" class="again" data-replay>Build this page again</button>
-</footer>
-
-<!-- The page is written like a database transaction -->
-<div class="swarm" id="swarm" aria-hidden="true"><div class="pick" id="pick"><i></i><i></i><i></i><i></i></div></div>
-<div class="txn" id="txn" hidden>
-  <span class="txn-dot"></span><strong id="txnWord">BEGIN</strong><span id="txnText"></span><span class="txn-track"><i id="txnFill"></i></span>
-  <button type="button" data-replay>Replay</button><button type="button" id="skipBuild">Skip</button>
-</div>
+<div class="swarm" id="swarm" aria-hidden="true"></div>
 </body>
 </html>
